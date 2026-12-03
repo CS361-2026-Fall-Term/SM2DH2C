@@ -26,5 +26,6 @@ This folder contains the fully integrated code for the Human-Guided Autonomous D
 
 ## Other minor changes:
 - Minor bug fix for the heatmap. Unlikely tiles are orange and never red. This includes tiles that are far from the LKP for a child or an elderly person, and tiles already searched. --> Before more than 50% of the map showed red for these categories. Red now only means we are sure that the person can't be there (e.g., water, building, excluded zones, etc.).
+- Added on/off features for the obstacles (terrain/geographical features) so the probability map is clearly visible.
 - Sim map size and random seed removed from the mission setup window, since they were unnecessary for the KRs (both mandatory and optional).
 - Overall cleaned up the files, removed unnecessary files, like those used for testing.
