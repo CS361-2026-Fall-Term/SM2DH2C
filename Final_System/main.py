@@ -883,6 +883,7 @@ def main():
     nav.route = []
     nav.state = "IDLE"
     nav.alt = 2.5
+    nav.cruise = 2.5 
     # KR-11: flown path, searched cells (belief.searched) and significant events, for the review.
     recorder = MissionRecorder(belief)
     review_dir = args.review_dir or os.path.join(os.path.dirname(os.path.abspath(args.state_file)),
