@@ -1,0 +1,10 @@
+last_setup.json
+textures/
+__pycache__/
+*.pyc
+osm_cache/
+# PBI-10 runtime state
+mission_state.json*
+.mission_state.*.tmp
+# KR-11 mission reviews (written when a mission ends)
+mission_reviews/
