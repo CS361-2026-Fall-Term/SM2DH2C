@@ -158,6 +158,17 @@ class MapGuidedSearch:
         if bad.all():
             return None
         score[bad] = -1.0
+
+        # show the top candidates so the operator can see the drone picks the highest score
+        top = np.argsort(score, axis=None)[::-1][:5]          # 5 best flat indices
+        lines = []
+        for rank, flat in enumerate(top, 1):
+            cy, cx = np.unravel_index(flat, score.shape)
+            xy = b.to_world(int(cx), int(cy))
+            lines.append(f"  #{rank} cell {fmt(xy)}  score {score[cy, cx]:.4f}  "
+                        f"(prob {self.coverage()[cy, cx]:.3f}, dist {d[cy, cx]:.1f} m)")
+        self.log("[map] candidate cells (prob covered / (fly time + look)):\n" + "\n".join(lines))
+                
         iy, ix = np.unravel_index(np.argmax(score), score.shape)
         return int(ix), int(iy)
 
